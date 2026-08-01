@@ -45,8 +45,17 @@ class OdriveConfiguration:
         self.odrv0.axis1.encoder.config.calib_scan_distance = 150
 
         pGain = 0.5
-        dGain = 0.09
-        iGain = 0.7
+        # 速度ループのゲイン。旧値 dGain=0.09 / iGain=0.7 では、走行後に車輪が
+        # ホール状態の境界に停止するとリミットサイクル振動を起こしていた。
+        # 実機実測（走行->停止を 5 回ずつ、静止 4 秒の Iq rms）:
+        #     dGain=0.09,  iGain=0.7    振動 4/5 回   1.456 A   行過ぎ +52.5%
+        #     dGain=0.045, iGain=0.175  振動 0/5 回   0.270 A   行過ぎ +28.2%  <- 採用
+        #     dGain=0.023, iGain=0.175  振動 0/5 回   0.222 A   行過ぎ +54.3%
+        # 採用値は振動が消えるうえ行過ぎ量も改善する。立上りは 0.12->0.18 秒。
+        # cpr=90 のホールセンサでは分解能が粗く、ループゲインが高いと
+        # 量子化された帰還と干渉して自励振動する。
+        dGain = 0.045
+        iGain = 0.175
 
         self.odrv0.axis0.encoder.config.bandwidth = 100
         self.odrv0.axis0.controller.config.pos_gain = pGain

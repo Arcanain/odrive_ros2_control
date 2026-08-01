@@ -20,15 +20,6 @@ def generate_launch_description():
             output='screen'
         ),
         Node(
-            package=imu_package,
-            executable='adis_rcv_csv_node',
-            output="screen",
-            parameters=[
-                {"mode": "Attitude"},
-                {"device": "/dev/ttyACM_IMU"},
-            ],
-        ),
-        Node(
                 package='ros2_joy_to_twist',
                 executable='joy_to_twist',
                 name='joy_to_twist',
@@ -36,7 +27,7 @@ def generate_launch_description():
         ),
         Node(
             package='odrive_ros2_control',
-            executable='control_odrive_and_odom_pub_gps',
+            executable='control_odrive',
             output='screen'
         ),
         Node(
