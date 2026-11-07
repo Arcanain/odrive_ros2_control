@@ -128,8 +128,8 @@ class OdriveMotorControl(OdriveNodeBase, Node):
         self.path.header.frame_id = "map"
 
         # subscriber cmd_vel
-        #self.create_subscription(Twist, 'cmd_vel', self.callback_vel, 50)
-        self.create_subscription(Twist, 'cmd_vel_joystick', self.callback_vel, 10)
+        self.create_subscription(Twist, 'cmd_vel', self.callback_vel, 50)
+        #self.create_subscription(Twist, 'cmd_vel_joystick', self.callback_vel, 10)
 
         #---------------------------------------------
         # Connect to Odrive (non-blocking; the worker thread arms it)
